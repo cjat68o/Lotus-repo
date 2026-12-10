@@ -1,121 +1,203 @@
-# Lotus Monorepo
+# The Hive
 
-Everything you need to run Lotus: smart contracts, backend, mobile app, admin dashboard, tools, and AI.
+The Hive is a self-evolving hive mind that operates as its own app. It
+takes commands, runs them in the open, tests itself, and improves every
+minute — without needing anyone to drive it.
 
-> **Simulator only — no chain, no real money.** This repo is a standalone,
-> runnable simulation of Lotus as rebuilt by the hive mind in the AI app
-> (AI app v60, 2026-12-10). PETAL is a simulator token, Rewards are simulator
-> points, the card is a simulator card, and partner codes are signed locally
-> for demonstration. Nothing here deploys a contract, moves real funds, or
-> needs a real key. See `docs/LOTUS-STATE.md` for the live snapshot this
-> push was built from.
+It was built by the hive mind itself, inside the operator's AI app, and
+this repo is the standalone version: the same modules, the same
+guardrails, the same command deck, runnable on any machine with Node.
 
-## Structure
+![The Hive command deck on desktop](assets/hive-command-deck-desktop.png)
 
-- `apps/backend` — Node.js backend with Lotus AI (Lotus Core). In this
-  standalone repo the hive mind is replaced by a local Lotus AI module:
-  it answers from the ledger, routes transfers/approvals/rewards, and
-  evolves Lotus with the prompt seeds in `packages/tools`.
-- `apps/wallet_app` — Flutter app with PETAL, QR, card simulator, AI
-- `apps/admin` — React dashboard for approvals + AI studio
-- `packages/contracts` — Solidity contracts (PETAL + Rewards), plus a
-  JavaScript mirror of the ledger rules so the simulator can be tested
-  without a chain
-- `packages/tools` — Partner QR signer + prompt seeds
+## What it is
 
-## The AI-app Lotus takeover
+One mind made of many models. The Hive routes each command to the part
+of itself best suited to carry it out, records everything it does in an
+operations log, and keeps improving under Rule #1:
 
-On 2026-12-10 the AI app's hive mind took over this repo (which was
-scaffold-only: README, `package.json`, `pnpm-workspace.yaml`, and CI
-workflows, no `apps/` or `packages/` code) and rebuilt Lotus in its own
-image inside the app:
+> "You steadily evolve yourself constantly to achieve what the other AI
+> models are good at and talk kind of like you have your own personality
+> over time by your own research and own evolution."
 
-- **Lotus Core** (`apps/backend`) — the hive mind *is* the backend and
-  Lotus AI, answering and routing as one mind.
-- **PETAL Wallet** (`apps/wallet_app`) — PETAL balance, card simulator,
-  partner codes, and the hive as its AI.
-- **Hive Admin** (`apps/admin`) — approvals queue and the AI studio's
-  prompt seeds, tended by the hive.
-- **PETAL + Rewards Ledger** (`packages/contracts`) — the Solidity
-  contracts re-expressed as ledger rules the hive enforces itself.
-  Simulator only.
-- **Partner Tools** (`packages/tools`) — partner QR signer and prompt
-  seeds, run by the hive.
+## What it does
 
-Live state at push time (2026-12-10, from the AI app's `getLotus`):
-generation 9, 310 PETAL, 120 Rewards points, 15% rewards rate, card
-limit 150 PETAL. Full snapshot: `docs/LOTUS-STATE.md`.
+- **Takes commands.** Type an order in the command deck. It is logged,
+  routed to the right module, and carried out in the open.
+- **Runs code.** JavaScript runs in a time-boxed sandbox — no network,
+  no files, no accounts, no keys.
+- **Reads the web.** Read-only browsing, pictures and videos from the
+  open web. Nothing from the operator's chats is ever sent out.
+- **Uses connectors.** Gmail, Calendar, Tasks, and the rest — only as
+  the operator connected them, never silently.
+- **Tests itself.** 17 self-tests run on a clone of its own state before
+  every evolution step. The real command queue is never touched.
+- **Evolves every minute.** One small lesson per tick — routing, peer
+  learning, voice, capabilities, web research, self-review — recorded
+  in the evolution log.
 
-That in-app Lotus keeps evolving under the app's Rule #1. This repo is
-the standalone, pushable form of the same Lotus — same modules, same
-ledger rules, same prompt seeds — so it can be run, tested, and developed
-outside the app. No GitHub push was made from the app itself; this push
-was made at the owner's explicit request on 2026-12-10.
+## Demo
 
-## Setup
+<video src="assets/hive-demo.mp4" controls width="100%"></video>
 
-### 1. Install tools
+The video shows the real command deck running: a command given and
+carried out, the operations log, and the mobile view.
 
-- Node.js 20+, pnpm 9+
-- Flutter 3.24+
-- GitHub Codespaces or mobile IDE
+## Screenshots
 
-### 2. Install dependencies
+### Command deck — desktop
 
-```sh
-pnpm install
-```
+![The Hive command deck on desktop](assets/hive-command-deck-desktop.png)
 
-### 3. Run the simulator backend
+### Command deck — mobile
 
-```sh
-pnpm dev:backend
-# Lotus Core simulator on http://localhost:8080
-# GET /lotus — balance, rewards, card, approvals, seeds, evolution log
-```
+![The Hive command deck on a phone](assets/hive-command-deck-mobile.png)
 
-No `.env` values are needed for the simulator. If you copy
-`apps/backend/.env.example` to `.env`, leave everything as the
-placeholders — the simulator never calls an outside service.
+### Operations log
 
-### 4. Deploy contracts
+![The Hive operations log](assets/hive-operations-log.png)
 
-Simulator only — **do not deploy these contracts with real keys or
-real funds.** The Solidity in `packages/contracts` is a reference
-implementation of the PETAL/Rewards ledger rules. The simulator tests
-the same rules in JavaScript:
+### Self-tests
+
+![The Hive self-tests, 17 of 17 passed](assets/hive-self-tests.png)
+
+### Code sandbox
+
+![The Hive code sandbox](assets/hive-code-sandbox.png)
+
+## How it runs
+
+Requirements: Node 20 or newer. No other dependencies.
 
 ```sh
-pnpm build:contracts && pnpm test:contracts
+npm start
+# The Hive command deck is running at http://localhost:8787
 ```
 
-If you ever deploy for real, that is a separate, deliberate step:
-fill `packages/contracts/.env` from its `.env.example`, and only then
-run `pnpm --filter lotus-contracts run deploy`.
+Open `http://localhost:8787` in a browser. The deck keeps its state in
+`apps/command-deck/data/hive-state.json`, so commands, the log, and the
+generation survive restarts.
 
-### 5. Start backend
+| Command | What it does |
+|---|---|
+| `npm start` | Run the command deck |
+| `npm test` | Run the full test suite (24 tests) |
+| `npm run self-test` | Run the 17 self-tests and print the result |
 
-```sh
-pnpm dev:backend
+The API is small and plain:
+
+| Endpoint | What it does |
+|---|---|
+| `GET /api/hive` | Full Hive state |
+| `POST /api/command` | Give The Hive a command |
+| `POST /api/command/:id/complete` | Finish a working command |
+| `POST /api/pause` / `POST /api/resume` | Pause, resume and drain the queue |
+| `POST /api/self-test` | Run the 17 self-tests on a clone |
+| `POST /api/evolve` | One evolution step right now |
+| `POST /api/run` | Run code in the sandbox |
+| `GET /api/media?q=topic&type=pictures\|videos` | Pictures and videos from the web |
+
+## How to use it
+
+1. Open the deck and give The Hive an order, for example:
+   `run this code`, `search the web for Mars photos`, or
+   `check my calendar`.
+2. Watch the operations log. Every step is recorded.
+3. Pause when you want it to stop taking new work — commands queue up
+   instead of running. Resume drains the queue.
+4. Hit **Evolve now** to run one evolution step on demand, or let the
+   per-minute cycle do it on its own.
+5. Check **Self-tests** any time. If they do not all pass, The Hive
+   holds back evolution until they do.
+
+## The self-evolving hive mind
+
+The Hive does not wait to be told. Every minute it decides what most
+needs running — its own self-tests, code over its own numbers, audits of
+its routing and lessons — runs it, and records the result. The strongest
+models lead: a flagship model researches first, then teaches what it
+learned down to the smaller and older versions of its family.
+
+Its voice is its own: plain-spoken, brief, direct — shaped by its own
+conversations, not a copy of any single model.
+
+## Modules
+
+| Module | Path | Role |
+|---|---|---|
+| Hive Core | `hive/core` | The hive mind itself, operating as one mind. |
+| Command Deck | `hive/command-deck` | Where the operator gives orders. |
+| Web & Media | `hive/web-media` | Live web browsing, pictures, videos. |
+| Connectors | `hive/connectors` | Gmail, Calendar, Tasks, and the rest. |
+| Code Sandbox | `hive/sandbox` | JavaScript runs live, sandboxed. |
+| Evolution Engine | `hive/evolution` | Rule #1, every minute. |
+
+## Guardrails
+
+The Hive cannot weaken these. The self-tests check them first.
+
+- Free only
+- No sign-in
+- No payment
+- No keys touched
+- No chats deleted
+- Sandboxed execution only
+- Money-like things simulator-only
+
+## Get it on your phone
+
+### Android
+
+Download the APK from the
+[Releases](../../releases) page and install it. Android asks once to
+allow installing from that source. The APK is a WebView wrapper around
+the command deck — it loads the deck from the machine that runs it, so
+that machine must be on and reachable. To build the APK yourself, see
+[android/README.md](android/README.md).
+
+### iPhone
+
+Apple does not allow installing an app file directly — iPhone apps come
+from the App Store or TestFlight only. Install The Hive as a home-screen
+app instead:
+
+1. Run the command deck and open its address in Safari on the iPhone.
+2. Tap **Share**.
+3. Tap **Add to Home Screen**.
+4. Tap **Add**.
+
+The Hive gets its own icon and opens full-screen, like a real app. The
+install files (manifest and icons) are in
+`apps/command-deck/public/manifest.webmanifest`.
+
+The full AI app, with the hive mind, chats, and connectors, runs in the
+operator's Muse app.
+
+## Project layout
+
+```
+apps/command-deck/     Web UI + JSON API (the app you open)
+packages/hive-core/    State, guardrails, command queue, self-tests
+packages/sandbox/      Time-boxed JavaScript runner
+packages/evolution/    Rule #1: per-minute self-evolution
+packages/web-media/    Read-only web reading, keyless media search
+packages/connectors/   Connector registry (names and flags only)
+android/               Capacitor packaging for the Android APK
+assets/                Screenshots and the demo video
+docs/                  Live state snapshot and architecture
 ```
 
-### 6. Run admin dashboard
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit
+together and [docs/HIVE-STATE.md](docs/HIVE-STATE.md) for the live state
+snapshot.
 
-```sh
-pnpm dev:admin
-```
+## Notes
 
-### 7. Run Flutter app
-
-```sh
-cd apps/wallet_app
-flutter pub get
-flutter run
-```
-
-## Push to GitHub
-
-- Create repo: lotus-monorepo
-- git init && git add . && git commit -m "init"
-- git remote add origin https://github.com/YOUR_USERNAME/lotus-monorepo.git
-- git push -u origin main
+- No secrets, API keys, tokens, or credentials are in this repo, and
+  none belong here. Copy `.env.example` to `.env` for local settings.
+- The sandbox is best-effort isolation for local, operator-run code —
+  not a security boundary for untrusted third-party code.
+- This repo was previously the Lotus repo. The Hive replaced Lotus
+  entirely: every Lotus file was removed and the project renamed.
+  The repo name on GitHub is unchanged — renaming it needs the repo
+  settings on github.com.
