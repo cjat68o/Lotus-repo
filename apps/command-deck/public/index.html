@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Hive — Command Deck</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="The Hive">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>The Hive</h1>
+    <p class="sub">A self-evolving hive mind, waiting for your command.</p>
+  </div>
+  <div class="status" id="status-pill">waiting</div>
+</header>
+
+<main>
+  <section class="card" id="command">
+    <h2>Command deck</h2>
+    <p class="hint">Give The Hive an order. It is logged, routed to the right part of the hive, and carried out in the open.</p>
+    <form id="command-form">
+      <input id="command-input" type="text" placeholder="Tell The Hive what to do…" autocomplete="off" maxlength="500">
+      <button type="submit">Send</button>
+    </form>
+    <div class="row">
+      <button id="pause-btn" class="quiet">Pause</button>
+      <button id="resume-btn" class="quiet">Resume</button>
+      <button id="evolve-btn" class="quiet">Evolve now</button>
+    </div>
+    <ul id="commands" class="list"></ul>
+  </section>
+
+  <section class="card" id="operations">
+    <h2>Operations log</h2>
+    <p class="hint">Everything The Hive does, in order. Nothing runs without a record.</p>
+    <ul id="ops" class="list"></ul>
+  </section>
+
+  <section class="card" id="selftests">
+    <h2>Self-tests</h2>
+    <p class="hint">The Hive tests its own operational code on a clone before it evolves. The real command queue is untouched.</p>
+    <button id="selftest-btn">Run self-tests</button>
+    <p id="selftest-result" class="result">Not run yet this session.</p>
+  </section>
+
+  <section class="card" id="modules">
+    <h2>Modules</h2>
+    <ul id="module-list" class="list"></ul>
+  </section>
+
+  <section class="card" id="orders">
+    <h2>Standing orders</h2>
+    <ul id="order-list" class="list"></ul>
+  </section>
+
+  <section class="card" id="sandbox">
+    <h2>Code sandbox</h2>
+    <p class="hint">JavaScript runs in a time-boxed sandbox — no network, no files, no accounts, no keys.</p>
+    <textarea id="code-input" rows="4" spellcheck="false">// Try it: change the numbers and run.
+[1, 2, 3].map(n => n * n)</textarea>
+    <button id="run-btn">Run code</button>
+    <pre id="run-output" class="output">Output appears here.</pre>
+  </section>
+
+  <section class="card" id="evolution">
+    <h2>Evolution log</h2>
+    <p class="hint">Rule #1: The Hive evolves itself every minute — it learns from every answer, adopts what other models are good at, and grows its own voice.</p>
+    <ul id="evo-list" class="list"></ul>
+  </section>
+
+  <section class="card" id="connectors">
+    <h2>Connectors</h2>
+    <p class="hint">Services The Hive may use — only as you connected them, never silently.</p>
+    <ul id="connector-list" class="list"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>The Hive · Generation <span id="generation">1</span> · Free only · No sign-in · No payment · No keys touched · No chats deleted</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

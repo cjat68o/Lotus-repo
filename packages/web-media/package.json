@@ -1,0 +1,1 @@
+{"description":"Web & Media — read-only browsing: fetch a public page, find pictures and videos on the open web. Nothing is sent out.","main":"src/web-media.js","name":"@the-hive/web-media","private":true,"scripts":{"test":"node --test test/*.js"},"type":"module","version":"1.0.0"}

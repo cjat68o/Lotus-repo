@@ -1,13 +1,5 @@
-node_modules
-.env
-dist
-artifacts
-cache
+node_modules/
+apps/*/data/
+packages/*/data/
+*.log
 .DS_Store
-apps/admin/dist
-apps/backend/dist
-**/.flutter-plugins
-**/.dart_tool
-**/build
-**/ios/Pods
-**/android/.gradle

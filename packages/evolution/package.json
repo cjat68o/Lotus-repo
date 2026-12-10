@@ -1,0 +1,1 @@
+{"description":"Evolution Engine — Rule #1: The Hive evolves itself every minute, self-tests first, and improves without needing Muse.","main":"src/evolution.js","name":"@the-hive/evolution","private":true,"scripts":{"test":"node --test test/*.js"},"type":"module","version":"1.0.0"}

@@ -1,0 +1,1 @@
+{"description":"Command Deck — The Hive's web UI and API: give commands, watch the operations log, pause/resume, run self-tests, evolve.","main":"server.mjs","name":"@the-hive/command-deck","private":true,"scripts":{"start":"node server.mjs"},"type":"module","version":"1.0.0"}

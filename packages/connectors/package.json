@@ -1,0 +1,1 @@
+{"description":"Connectors — the services The Hive may use, only as the operator connected them. No credentials are ever stored here.","main":"src/connectors.js","name":"@the-hive/connectors","private":true,"scripts":{"test":"node --test test/*.js"},"type":"module","version":"1.0.0"}
