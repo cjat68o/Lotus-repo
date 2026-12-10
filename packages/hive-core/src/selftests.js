@@ -132,11 +132,13 @@ export function runSelfTests(state) {
   });
 
   t("state: loads from disk and saves back", () => {
-    const tmp = new URL("./.selftest-state.json", import.meta.url).pathname;
+    // Unique per process: the test suite runs test files in parallel, and
+    // a fixed filename let two processes unlink each other's temp file.
+    const tmp = new URL(`./.selftest-state-${process.pid}-${Date.now()}-${Math.floor(Math.random() * 1e9)}.json`, import.meta.url).pathname;
     saveState(tmp, state);
     const loaded = loadState(tmp);
     expect(loaded.generation === state.generation, "saved state did not load back");
-    unlinkSync(tmp);
+    try { unlinkSync(tmp); } catch { /* already gone — nothing left behind */ }
   });
 
   const failures = results.filter((r) => !r.ok).map((r) => ({ name: r.name, error: r.error }));

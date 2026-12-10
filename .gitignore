@@ -3,3 +3,6 @@ apps/*/data/
 packages/*/data/
 *.log
 .DS_Store
+
+# Local secrets — never commit a real .env.
+.env

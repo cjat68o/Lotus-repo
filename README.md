@@ -24,7 +24,12 @@ providers, keys, and evolution, needs the local run below.
 
 To switch the demo on, the repo owner turns on GitHub Pages once, in the
 repo's **Settings → Pages**, source **main** branch, folder **/docs**.
-Until that is done the link above shows a 404.
+Until that is done the link above shows a 404. Press **▶ Run The Hive**
+on the demo page and the whole demo starts at once — command deck,
+operations log, self-tests, second brain, code runner, and model list —
+in the AI app's own look. It still has no server, keys, or providers
+behind it; the button runs the fullest demo GitHub can host, not the
+full app.
 
 **Full app — one command.** Clone the repo and start it:
 
@@ -37,9 +42,30 @@ npm start
 
 Open `http://localhost:8787`. That is the real Hive: the same command
 deck, the same modules, the same self-tests, running on your machine.
-Needs Node 20 or newer and nothing else. Provider keys are not in this
-repo — the deck runs without them, and anything that needs a provider
-says so plainly instead of failing quietly.
+Needs Node 20 or newer and nothing else.
+
+**Providers — the real API layer.** The local run calls the AI app's
+real providers: Gemini, NVIDIA, Requesty, DreamPrompting, Cloudflare
+Workers AI, FreeModel, Puter, and LLM7. The router picks the best
+provider for the kind of ask — coding goes to the strongest models
+first, quick questions to the fastest front models — and falls over to
+the next provider when one fails. Ask a question in the deck and it is
+answered by a live model, with the model and provider named.
+
+Keys are never in this repo. Copy `.env.example` to `.env` and add only
+your own keys, from your own accounts:
+
+```sh
+cp .env.example .env
+# then fill in GEMINI_API_KEY, NVIDIA_API_KEY, and the rest
+```
+
+Without any keys The Hive still runs — it operates on its own state,
+and anything that needs a provider says so plainly instead of failing
+quietly. LLM7 needs no key at all. Google connectors (Gmail, Calendar,
+Drive, Docs, Tasks) can really read with your own `GOOGLE_ACCESS_TOKEN`
+from your own Google account flow; without it they say plainly that
+they are not connected.
 
 ## What it is
 
@@ -66,6 +92,9 @@ operations log, and keeps improving under Rule #1:
 - **Evolves every minute.** One small lesson per tick — routing, peer
   learning, voice, capabilities, web research, self-review — recorded
   in the evolution log.
+- **Answers with live models.** The router sends each question to the
+  best provider for it — Gemini, NVIDIA, Requesty, DreamPrompting,
+  Cloudflare, FreeModel, Puter, or LLM7 — and falls over when one fails.
 
 ## Demo
 
@@ -127,6 +156,10 @@ The API is small and plain:
 | `POST /api/evolve` | One evolution step right now |
 | `POST /api/run` | Run code in the sandbox |
 | `GET /api/media?q=topic&type=pictures\|videos` | Pictures and videos from the web |
+| `GET /api/providers` | Providers and whether each is configured (never keys) |
+| `GET /api/models` | Model families, members, and daily-life strengths |
+| `POST /api/chat` | Ask the Hive; answered by the best configured provider |
+| `GET /api/connectors/:id/read` | Read a connected service, if it is wired |
 
 ## How to use it
 
@@ -162,6 +195,7 @@ conversations, not a copy of any single model.
 | Connectors | `hive/connectors` | Gmail, Calendar, Tasks, and the rest. |
 | Code Sandbox | `hive/sandbox` | JavaScript runs live, sandboxed. |
 | Evolution Engine | `hive/evolution` | Rule #1, every minute. |
+| Providers | `hive/providers` | The real API layer: 8 providers, the model catalog, best-fit routing. |
 
 ## Guardrails
 
@@ -209,10 +243,11 @@ operator's Muse app.
 ```
 apps/command-deck/     Web UI + JSON API (the app you open)
 packages/hive-core/    State, guardrails, command queue, self-tests
+packages/providers/    Real API layer: 8 providers, model catalog, best-fit routing
 packages/sandbox/      Time-boxed JavaScript runner
 packages/evolution/    Rule #1: per-minute self-evolution
 packages/web-media/    Read-only web reading, keyless media search
-packages/connectors/   Connector registry (names and flags only)
+packages/connectors/   Connector registry + live Google reads (own token only)
 android/               Capacitor packaging for the Android APK
 assets/                Screenshots and the demo (as SVG, so they render
                        from this repo)

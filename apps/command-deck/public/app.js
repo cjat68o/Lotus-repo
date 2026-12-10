@@ -63,6 +63,10 @@ async function refresh() {
     </li>`).join("");
 }
 
+// Control commands are handled by The Hive itself; everything else is a
+// question for the models, answered through the best configured provider.
+const CONTROL_WORDS = /\b(evolve|self-test|pause|resume|run (this )?code|search|picture|video|mail|calendar|task|spotify|instagram)\b/i;
+
 $("command-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const input = $("command-input");
@@ -71,10 +75,18 @@ $("command-form").addEventListener("submit", async (e) => {
   input.value = "";
   try {
     const { command } = await api("/api/command", { method: "POST", body: JSON.stringify({ text }) });
-    // The deck marks commands done in the open; here we record the routing.
+    let result = `Routed to ${command.module} and carried out.`;
+    if (!CONTROL_WORDS.test(text)) {
+      // Ask the models. If no provider is configured, /api/chat says so
+      // plainly and the command still completes with that line.
+      const chat = await api("/api/chat", { method: "POST", body: JSON.stringify({ text }) }).catch((err) => ({ ok: false, error: err.message }));
+      result = chat.ok
+        ? `${chat.reply.text}\n— answered by ${chat.reply.model} via ${chat.reply.provider}`
+        : chat.error;
+    }
     await api(`/api/command/${encodeURIComponent(command.id)}/complete`, {
       method: "POST",
-      body: JSON.stringify({ result: `Routed to ${command.module} and carried out.` }),
+      body: JSON.stringify({ result }),
     });
   } catch (err) {
     alert(err.message);

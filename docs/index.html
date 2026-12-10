@@ -2,76 +2,152 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Hive — live demo</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top">
-  <div>
-    <h1>The Hive</h1>
-    <p class="sub">A self-evolving hive mind, operating as its own app.</p>
-  </div>
-  <div class="status" id="statusBox">
-    <span class="dot" id="statusDot"></span>
-    <span id="statusText">loading…</span>
-    <span class="gen" id="genText"></span>
-  </div>
+
+<header class="shell">
+  <span class="shell-title">The Hive</span>
+  <span class="shell-status" id="shellStatus">waiting · generation 2</span>
 </header>
 
-<p class="demo-note"><strong>Demo.</strong> This page runs entirely in your browser. There is no
-server, no key, and no provider behind it — commands are answered by a small
-built-in demo engine, and the operations log starts from a real snapshot of
-The Hive. The full Hive, with its providers, keys, and evolution, runs with
-one command: <code>npm start</code>. See the
-<a href="https://github.com/cjat68o/Lotus-repo#run-it">README — Run it</a>.</p>
+<!-- Landing: the AI app's home, with one button to run The Hive. -->
+<main id="view-landing" class="landing">
+  <h1 class="headline">Hello siiiku, what do you need?</h1>
 
-<main>
-  <section class="card">
-    <h2>Give a command</h2>
-    <form id="commandForm">
-      <input id="commandInput" type="text" autocomplete="off"
-        placeholder="Tell the hive what to do…" aria-label="Command">
-      <button type="submit">Send</button>
-    </form>
-    <p class="hint">Try: “evolve”, “run the self-tests”, “find a picture of a bear”,
-      “run this code: 2 + 2”.</p>
-    <ul id="commandList" class="commands"></ul>
+  <button id="runBtn" type="button" class="run-btn">▶&nbsp; Run The Hive</button>
+  <p class="run-sub">One press. No setup, no sign-in, nothing to install.</p>
+
+  <form id="landingForm" class="composer" autocomplete="off">
+    <button type="button" class="icon-btn" id="landingClip" title="Attach" aria-label="Attach">📎</button>
+    <button type="button" class="mode-pill" id="landingMode">●&nbsp; Auto&nbsp; ▾</button>
+    <input id="landingInput" type="text" placeholder="Ask anything…" aria-label="Ask anything">
+    <button type="submit" class="send-btn" aria-label="Send">➤</button>
+  </form>
+
+  <div class="suggestions">
+    <button type="button" data-suggest="Run the self-tests">Run the self-tests</button>
+    <button type="button" data-suggest="Show me what you can do">Show me what you can do</button>
+    <button type="button" data-suggest="Find a picture of a bear">Find a picture of a bear</button>
+    <button type="button" data-suggest="Open the second brain">Open the second brain</button>
+  </div>
+
+  <p class="demo-note"><strong>Demo.</strong> This page runs entirely in your
+  browser. There is no server, no key, and no provider behind it — commands
+  are answered by a small built-in demo engine, and the operations log starts
+  from a real snapshot of The Hive. The full Hive, with its providers, keys,
+  and live models, needs the one-command local run:
+  <code>git clone https://github.com/cjat68o/Lotus-repo.git &amp;&amp; npm start</code>
+  (port 8787). See the
+  <a href="https://github.com/cjat68o/Lotus-repo#run-it">README — Run it</a>.</p>
+</main>
+
+<!-- The running app: chat home, bottom bar, and the Hive's pieces. -->
+<main id="view-app" class="app" hidden>
+  <section id="panel-home" class="panel">
+    <h1 class="headline small">Hello siiiku, what do you need?</h1>
+    <ul id="chatList" class="chat"></ul>
+    <div class="suggestions">
+      <button type="button" data-suggest="Run the self-tests">Run the self-tests</button>
+      <button type="button" data-suggest="Show me what you can do">Show me what you can do</button>
+      <button type="button" data-suggest="Find a picture of a bear">Find a picture of a bear</button>
+      <button type="button" data-suggest="Open the second brain">Open the second brain</button>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>Operations log</h2>
+  <section id="panel-chats" class="panel" hidden>
+    <p class="label">Runnable apps</p>
+    <div class="app-rows">
+      <button type="button" data-open="panel-home">The Hive <span>Command deck — listening</span></button>
+      <button type="button" data-open="panel-runner">Code runner <span>Run JavaScript in your browser</span></button>
+      <button type="button" data-open="panel-brain">Second Brain <span>Notes, stored in this browser</span></button>
+      <button type="button" data-open="panel-models">Models <span>Families and what they are good at</span></button>
+      <button type="button" data-open="panel-ops">Operations log <span>Everything The Hive does</span></button>
+      <button type="button" data-open="panel-tests">Self-tests <span>17 checks, run on a clone</span></button>
+    </div>
+    <p class="label">Chats</p>
+    <ul id="chatHistory" class="chat-history"></ul>
+  </section>
+
+  <section id="panel-runner" class="panel" hidden>
+    <p class="label">Code runner</p>
+    <p class="hint">JavaScript runs in your browser only — no network, no files,
+      no keys. This is the demo runner; the full Hive runs code in a time-boxed
+      server sandbox.</p>
+    <textarea id="codeInput" rows="5" spellcheck="false">// Try it: change the numbers and run.
+[1, 2, 3].map(n => n * n)</textarea>
+    <button id="runCodeBtn" type="button" class="pill-btn">Run code</button>
+    <pre id="codeOutput" class="output">Output appears here.</pre>
+  </section>
+
+  <section id="panel-brain" class="panel" hidden>
+    <p class="label">Second Brain</p>
+    <p class="hint">Tell The Hive to remember something. Notes are stored in
+      this browser only in the demo; the full Hive keeps them in cloud storage
+      and recalls them from any chat.</p>
+    <form id="brainForm" class="composer thin" autocomplete="off">
+      <input id="brainInput" type="text" placeholder="Remember this…" aria-label="Remember this">
+      <button type="submit" class="send-btn" aria-label="Save note">➤</button>
+    </form>
+    <input id="brainSearch" type="text" class="search" placeholder="Search notes…" aria-label="Search notes">
+    <ul id="brainList" class="notes"></ul>
+  </section>
+
+  <section id="panel-models" class="panel" hidden>
+    <p class="label">Models</p>
+    <p class="hint">Families in the full Hive, and what each is good at in
+      daily life. The demo shows the list; the full Hive routes by these
+      strengths with live providers behind them.</p>
+    <ul id="modelList" class="models"></ul>
+  </section>
+
+  <section id="panel-ops" class="panel" hidden>
+    <p class="label">Operations log</p>
+    <p class="hint">Everything The Hive does, in order. Nothing runs without a record.</p>
     <ol id="opsLog" class="ops"></ol>
   </section>
 
-  <section class="card">
-    <h2>Self-tests <span class="muted" id="testSummary"></span></h2>
-    <p>The Hive tests its own operational code on a clone before it evolves.
-      The real command queue is untouched.</p>
-    <button id="runTests" type="button">Run self-tests</button>
+  <section id="panel-tests" class="panel" hidden>
+    <p class="label">Self-tests</p>
+    <p class="hint">The Hive tests its own operational code on a clone before it
+      evolves. The real command queue is untouched.</p>
+    <button id="runTestsBtn" type="button" class="pill-btn">Run self-tests</button>
+    <p id="testSummary" class="result"></p>
     <ul id="testList" class="tests"></ul>
   </section>
 
-  <section class="card">
-    <h2>Modules</h2>
-    <ul id="moduleList" class="modules"></ul>
+  <section id="panel-settings" class="panel" hidden>
+    <p class="label">Settings</p>
+    <dl class="settings">
+      <div><dt>Status</dt><dd id="setStatus">waiting</dd></div>
+      <div><dt>Generation</dt><dd id="setGen">2</dd></div>
+      <div><dt>Evolution</dt><dd>Every minute, under Rule #1</dd></div>
+      <div><dt>Providers</dt><dd>None in this demo — the full Hive needs the local run</dd></div>
+      <div><dt>Guardrails</dt><dd>Free only · No sign-in · No payment · No keys touched · No chats deleted</dd></div>
+    </dl>
+    <p class="hint">The full Hive runs with one command:
+      <code>git clone https://github.com/cjat68o/Lotus-repo.git &amp;&amp; npm start</code>,
+      then open <code>http://localhost:8787</code>. Your own API keys go in a
+      local <code>.env</code> file — never in the repo. See the
+      <a href="https://github.com/cjat68o/Lotus-repo#run-it">README — Run it</a>.</p>
+    <p class="hint"><a href="https://github.com/cjat68o/Lotus-repo">github.com/cjat68o/Lotus-repo</a></p>
   </section>
 
-  <section class="card">
-    <h2>Standing orders</h2>
-    <ol id="orderList" class="orders"></ol>
-  </section>
+  <form id="chatForm" class="composer docked" autocomplete="off">
+    <button type="button" class="icon-btn" id="chatClip" title="Attach" aria-label="Attach">📎</button>
+    <button type="button" class="mode-pill" id="chatMode">●&nbsp; Auto&nbsp; ▾</button>
+    <input id="chatInput" type="text" placeholder="Ask anything…" aria-label="Ask anything">
+    <button type="submit" class="send-btn" aria-label="Send">➤</button>
+  </form>
 
-  <section class="card">
-    <h2>Guardrails</h2>
-    <ul id="guardList" class="guards"></ul>
-  </section>
+  <nav class="bottombar">
+    <button type="button" data-tab="panel-chats" id="tabChats">Chats</button>
+    <button type="button" data-tab="panel-home" id="tabNew" class="active">New</button>
+    <button type="button" data-tab="panel-settings" id="tabSettings">Settings</button>
+  </nav>
 </main>
-
-<footer>
-  <p>The Hive · generation <span id="genFoot"></span> ·
-    <a href="https://github.com/cjat68o/Lotus-repo">github.com/cjat68o/Lotus-repo</a></p>
-</footer>
 
 <script src="app.js"></script>
 </body>

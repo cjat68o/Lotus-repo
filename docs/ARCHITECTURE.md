@@ -11,9 +11,22 @@ packages/hive-core/    State, guardrails, command queue, ops log, self-tests
 packages/sandbox/      Time-boxed JavaScript runner (node:vm)
 packages/evolution/    Rule #1: per-minute self-evolution
 packages/web-media/    Read-only web reading + keyless Commons media search
-packages/connectors/   Connector registry (names and on/off flags only)
+packages/connectors/   Connector registry + live Google reads (own token only)
+packages/providers/    Real API layer: 8 providers, model catalog, best-fit routing
 android/               Capacitor packaging for the Android APK
 docs/                  Live state snapshot and this file
+
+## The live demo (GitHub Pages)
+
+`docs/` is also the Pages demo. It wears the AI app's own look — white
+paper, big thin serif "Hello siiiku, what do you need?", one slim
+composer, Chats / New / Settings — and one prominent **Run The Hive**
+button starts the whole demo at once: command deck, operations log,
+self-tests, second brain (notes in the browser only), code runner
+(JavaScript in the browser only), and the model list. It runs entirely
+in the browser on a real state snapshot, with a small demo engine
+answering commands. It has no server, no keys, and no providers; the
+full Hive is the local run.
 ```
 
 ## How a command flows
@@ -78,12 +91,32 @@ Read-only. `fetchPage` reads a public `http(s)` page with size and time
 limits and refuses URLs with credentials. Pictures and videos come from
 Wikimedia Commons, which needs no API key.
 
+## Providers
+
+`packages/providers` is the real API layer: eight provider clients
+(Gemini, NVIDIA, Requesty, DreamPrompting, Cloudflare Workers AI,
+FreeModel, Puter, LLM7), the model catalog (ten families, grouped the
+way the AI app's picker groups them, with daily-life strengths), and
+the best-fit router. Every provider except Cloudflare and Puter speaks
+the OpenAI chat-completions shape; those two have their own shapes.
+
+The router classifies each ask (coding, writing, explaining, quick,
+complex, general), tries the best configured provider first, and falls
+over to the next one when a provider fails. `POST /api/chat` is the
+entry point; the deck calls it for any command that is not a control
+command. Keys come only from the environment or a local `.env` file —
+`listProviders` reports only whether each is configured, never a key.
+
 ## Connectors
 
 The registry lists 13 services (Gmail, Calendar, Drive, Docs, Tasks,
 Spotify, Instagram, Facebook, Messenger, GitHub, Canva, Threads, Muse
 Mail) with on/off flags only. No credentials are stored anywhere in this
-repo. Connecting happens in the operator's own account flow.
+repo. Connecting happens in the operator's own account flow. The five
+Google connectors can really read when the operator sets
+`GOOGLE_ACCESS_TOKEN` from their own Google account flow; without it
+they say plainly that they are not connected. The rest say plainly
+that they are not wired to a live account here.
 
 ## Relationship to the AI app
 

@@ -1,0 +1,1 @@
+{"description":"The AI app's providers as plain HTTP clients — Gemini, NVIDIA, Requesty, DreamPrompting, Cloudflare Workers AI, FreeModel, Puter, LLM7. Keys come only from the environment.","main":"src/providers.js","name":"@the-hive/providers","private":true,"type":"module","version":"1.0.0"}
