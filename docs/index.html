@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hive — live demo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>The Hive</h1>
+    <p class="sub">A self-evolving hive mind, operating as its own app.</p>
+  </div>
+  <div class="status" id="statusBox">
+    <span class="dot" id="statusDot"></span>
+    <span id="statusText">loading…</span>
+    <span class="gen" id="genText"></span>
+  </div>
+</header>
+
+<p class="demo-note"><strong>Demo.</strong> This page runs entirely in your browser. There is no
+server, no key, and no provider behind it — commands are answered by a small
+built-in demo engine, and the operations log starts from a real snapshot of
+The Hive. The full Hive, with its providers, keys, and evolution, runs with
+one command: <code>npm start</code>. See the
+<a href="https://github.com/cjat68o/Lotus-repo#run-it">README — Run it</a>.</p>
+
+<main>
+  <section class="card">
+    <h2>Give a command</h2>
+    <form id="commandForm">
+      <input id="commandInput" type="text" autocomplete="off"
+        placeholder="Tell the hive what to do…" aria-label="Command">
+      <button type="submit">Send</button>
+    </form>
+    <p class="hint">Try: “evolve”, “run the self-tests”, “find a picture of a bear”,
+      “run this code: 2 + 2”.</p>
+    <ul id="commandList" class="commands"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Operations log</h2>
+    <ol id="opsLog" class="ops"></ol>
+  </section>
+
+  <section class="card">
+    <h2>Self-tests <span class="muted" id="testSummary"></span></h2>
+    <p>The Hive tests its own operational code on a clone before it evolves.
+      The real command queue is untouched.</p>
+    <button id="runTests" type="button">Run self-tests</button>
+    <ul id="testList" class="tests"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Modules</h2>
+    <ul id="moduleList" class="modules"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Standing orders</h2>
+    <ol id="orderList" class="orders"></ol>
+  </section>
+
+  <section class="card">
+    <h2>Guardrails</h2>
+    <ul id="guardList" class="guards"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>The Hive · generation <span id="genFoot"></span> ·
+    <a href="https://github.com/cjat68o/Lotus-repo">github.com/cjat68o/Lotus-repo</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

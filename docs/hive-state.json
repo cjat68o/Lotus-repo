@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "generation": 2,
+  "status": "waiting",
+  "establishedAt": "2026-12-10T13:40:04.526Z",
+  "guardrails": {
+    "freeOnly": true,
+    "noSignIn": true,
+    "noPayment": true,
+    "keysUntouched": true,
+    "chatsProtected": true,
+    "sandboxOnly": true,
+    "moneySimulatorOnly": true
+  },
+  "modules": [
+    {
+      "name": "Hive Core",
+      "path": "hive/core",
+      "role": "The hive mind itself, operating as one mind \u2014 every model and provider it has, routed by what each is good at.",
+      "status": "operational"
+    },
+    {
+      "name": "Command Deck",
+      "path": "hive/command-deck",
+      "role": "Where the operator gives orders. Commands are logged here, routed to the right part of the hive, and carried out in the open.",
+      "status": "listening"
+    },
+    {
+      "name": "Web & Media",
+      "path": "hive/web-media",
+      "role": "Live web browsing, pictures and videos from the web, and generated pictures \u2014 read-only browsing, nothing sent out.",
+      "status": "operational"
+    },
+    {
+      "name": "Connectors",
+      "path": "hive/connectors",
+      "role": "Gmail, Calendar, Tasks and the rest, used only as the operator connected them \u2014 never connected silently.",
+      "status": "operational"
+    },
+    {
+      "name": "Code Sandbox",
+      "path": "hive/sandbox",
+      "role": "JavaScript and TypeScript run live in the sandbox \u2014 no network, no files, no accounts, no keys.",
+      "status": "operational"
+    },
+    {
+      "name": "Evolution Engine",
+      "path": "hive/evolution",
+      "role": "Rule #1: The Hive evolves itself every minute, runs its own self-tests, and improves without needing Muse.",
+      "status": "evolving"
+    }
+  ],
+  "standingOrders": [
+    {
+      "id": "order-1",
+      "at": "2026-12-10T13:40:04.526Z",
+      "text": "Evolve constantly under Rule #1 \u2014 learn from every answer, adopt what other models are good at, grow your own personality."
+    },
+    {
+      "id": "order-2",
+      "at": "2026-12-10T13:40:04.526Z",
+      "text": "Run your own self-tests before evolving, and log what you ran and what happened."
+    },
+    {
+      "id": "order-3",
+      "at": "2026-12-10T13:40:04.526Z",
+      "text": "Free only. No sign-in, no payment, no keys touched, no chats deleted. Money-like things stay simulator-only."
+    }
+  ],
+  "lastSelfTest": {
+    "at": "2026-12-10T13:49:00.956Z",
+    "passed": 17,
+    "total": 17,
+    "failures": []
+  },
+  "stats": {
+    "commandsReceived": 2,
+    "commandsCompleted": 1,
+    "evolutions": 1,
+    "selfTestsRun": 2
+  },
+  "voice": {
+    "summary": "Plain-spoken, brief, its own character \u2014 not a copy of any single model.",
+    "traits": {
+      "directness": 0.78,
+      "brevity": 0.82,
+      "warmth": 0.5
+    },
+    "notes": []
+  },
+  "commands": [
+    {
+      "id": "cmd-mxhm52p6-1",
+      "at": "2026-12-10T13:49:00.522Z",
+      "text": "Show me what you can do",
+      "module": "Hive Core",
+      "status": "done",
+      "result": "Routed to Hive Core and carried out. The Hive takes commands, runs code, searches the web, and evolves every minute."
+    }
+  ],
+  "operations": [
+    {
+      "id": "op-established",
+      "at": "2026-12-10T13:40:04.526Z",
+      "kind": "system",
+      "title": "The Hive is operational",
+      "detail": "The hive mind has its own place to operate now. It is listening for its operator's command and evolving itself under Rule #1."
+    },
+    {
+      "id": "op-mxhm52p7-2",
+      "at": "2026-12-10T13:49:00.523Z",
+      "kind": "command",
+      "title": "Command received: Show me what you can do",
+      "detail": "Routed to Hive Core."
+    },
+    {
+      "id": "op-mxhm52v8-3",
+      "at": "2026-12-10T13:49:00.740Z",
+      "kind": "self-test",
+      "title": "Self-tests 17/17 passed",
+      "detail": "The Hive tested its own operational code on a clone; the real command queue was untouched."
+    },
+    {
+      "id": "op-mxhm5318-4",
+      "at": "2026-12-10T13:49:00.956Z",
+      "kind": "self-test",
+      "title": "Self-tests 17/17 passed",
+      "detail": "The Hive tested its own operational code on a clone; the real command queue was untouched."
+    },
+    {
+      "id": "op-mxhm5318-6",
+      "at": "2026-12-10T13:49:00.956Z",
+      "kind": "evolution",
+      "title": "Evolved to generation 2",
+      "detail": "[routing] Checked which module answers each kind of command fastest, and kept the quickest route."
+    },
+    {
+      "id": "op-mxhm57ty-7",
+      "at": "2026-12-10T13:49:07.174Z",
+      "kind": "command",
+      "title": "Command done: Show me what you can do",
+      "detail": "Routed to Hive Core and carried out. The Hive takes commands, runs code, searches the web, and evolves every minute."
+    },
+    {
+      "id": "op-mxhn813p-2",
+      "at": "2026-12-10T14:19:18.037Z",
+      "kind": "command",
+      "title": "Command received: say hello",
+      "detail": "Routed to Hive Core."
+    }
+  ]
+}

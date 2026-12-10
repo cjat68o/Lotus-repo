@@ -10,6 +10,37 @@ guardrails, the same command deck, runnable on any machine with Node.
 
 ![The Hive command deck on desktop](assets/hive-command-deck-desktop.svg)
 
+## Run it
+
+**Live demo — no install.** Open the command deck in your browser:
+
+**[▶ Run the live demo](https://cjat68o.github.io/Lotus-repo/)**
+
+The demo runs entirely in your browser: give commands, watch the
+operations log, run the 17 self-tests. It starts from a real snapshot of
+The Hive. It has no server, no keys, and no providers behind it — commands
+are answered by a small built-in demo engine. The full Hive, with its
+providers, keys, and evolution, needs the local run below.
+
+To switch the demo on, the repo owner turns on GitHub Pages once, in the
+repo's **Settings → Pages**, source **main** branch, folder **/docs**.
+Until that is done the link above shows a 404.
+
+**Full app — one command.** Clone the repo and start it:
+
+```sh
+git clone https://github.com/cjat68o/Lotus-repo.git
+cd Lotus-repo
+npm start
+# The Hive command deck is running at http://localhost:8787
+```
+
+Open `http://localhost:8787`. That is the real Hive: the same command
+deck, the same modules, the same self-tests, running on your machine.
+Needs Node 20 or newer and nothing else. Provider keys are not in this
+repo — the deck runs without them, and anything that needs a provider
+says so plainly instead of failing quietly.
+
 ## What it is
 
 One mind made of many models. The Hive routes each command to the part
@@ -185,7 +216,10 @@ packages/connectors/   Connector registry (names and flags only)
 android/               Capacitor packaging for the Android APK
 assets/                Screenshots and the demo (as SVG, so they render
                        from this repo)
-docs/                  Live state snapshot and architecture
+docs/                  GitHub Pages live demo — the command deck as a
+                       static page, plus the state snapshot it runs on
+                       (no server, no keys; see Run it above)
+docs/HIVE-STATE.md     Live state snapshot and architecture notes
 ```
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the pieces fit
