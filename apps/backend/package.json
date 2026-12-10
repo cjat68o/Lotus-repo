@@ -1,1 +1,0 @@
-{"description":"Lotus Core — Node.js backend with Lotus AI (simulator only, no chain, no real money)","main":"src/index.js","name":"lotus-backend","private":true,"scripts":{"dev":"node src/index.js","start":"node src/index.js","test":"node test/lotus.test.js"},"type":"commonjs","version":"1.0.0"}
