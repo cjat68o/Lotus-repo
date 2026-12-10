@@ -20,7 +20,7 @@ Requirements: Node 20+, JDK 17, Android SDK (API 34), Gradle 8.11.
    # The deck runs at http://localhost:8787 — note the machine's LAN address.
    ```
 
-2. Point the app at the deck. Edit `capacitor.config.ts`:
+2. Point the app at the deck. Edit `capacitor.config.js`:
 
    ```ts
    server: {
@@ -65,7 +65,7 @@ Requirements: Node 20+, JDK 17, Android SDK (API 34), Gradle 8.11.
 2. Open it on the phone. Android asks to allow installing from that
    source — allow it once.
 3. Open **The Hive**. It loads the command deck from the URL in
-   `capacitor.config.ts`. The deck machine must be on and reachable.
+   `capacitor.config.js`. The deck machine must be on and reachable.
 
 ## Notes
 
