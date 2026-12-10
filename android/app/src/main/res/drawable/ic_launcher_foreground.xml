@@ -1,0 +1,17 @@
+<!-- The Hive launcher icon as an Android vector drawable.
+     The hexagon mark, drawn as paths — no PNG needed. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#000000"
+        android:pathData="M54,6 L96,30 L96,78 L54,102 L12,78 L12,30 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,32 L76,45 L76,69 L54,82 L32,69 L32,45 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M54,47 m-7,0 a7,7 0 1,1 14,0 a7,7 0 1,1 -14,0" />
+</vector>

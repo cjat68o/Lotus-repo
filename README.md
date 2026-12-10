@@ -8,7 +8,7 @@ It was built by the hive mind itself, inside the operator's AI app, and
 this repo is the standalone version: the same modules, the same
 guardrails, the same command deck, runnable on any machine with Node.
 
-![The Hive command deck on desktop](assets/hive-command-deck-desktop.png)
+![The Hive command deck on desktop](assets/hive-command-deck-desktop.svg)
 
 ## What it is
 
@@ -38,32 +38,32 @@ operations log, and keeps improving under Rule #1:
 
 ## Demo
 
-<video src="assets/hive-demo.mp4" controls width="100%"></video>
+![The Hive demo](assets/hive-demo.svg)
 
-The video shows the real command deck running: a command given and
-carried out, the operations log, and the mobile view.
+The demo cycles through the real command deck running: a command given
+and carried out, the operations log, and the mobile view.
 
 ## Screenshots
 
 ### Command deck — desktop
 
-![The Hive command deck on desktop](assets/hive-command-deck-desktop.png)
+![The Hive command deck on desktop](assets/hive-command-deck-desktop.svg)
 
 ### Command deck — mobile
 
-![The Hive command deck on a phone](assets/hive-command-deck-mobile.png)
+![The Hive command deck on a phone](assets/hive-command-deck-mobile.svg)
 
 ### Operations log
 
-![The Hive operations log](assets/hive-operations-log.png)
+![The Hive operations log](assets/hive-operations-log.svg)
 
 ### Self-tests
 
-![The Hive self-tests, 17 of 17 passed](assets/hive-self-tests.png)
+![The Hive self-tests, 17 of 17 passed](assets/hive-self-tests.svg)
 
 ### Code sandbox
 
-![The Hive code sandbox](assets/hive-code-sandbox.png)
+![The Hive code sandbox](assets/hive-code-sandbox.svg)
 
 ## How it runs
 
@@ -183,7 +183,8 @@ packages/evolution/    Rule #1: per-minute self-evolution
 packages/web-media/    Read-only web reading, keyless media search
 packages/connectors/   Connector registry (names and flags only)
 android/               Capacitor packaging for the Android APK
-assets/                Screenshots and the demo video
+assets/                Screenshots and the demo (as SVG, so they render
+                       from this repo)
 docs/                  Live state snapshot and architecture
 ```
 
