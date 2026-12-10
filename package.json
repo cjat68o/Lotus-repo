@@ -1,18 +1,1 @@
-{
-  "name": "lotus-monorepo",
-  "private": true,
-  "packageManager": "pnpm@9.6.0",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
-  "scripts": {
-    "bootstrap": "pnpm -r install",
-    "build": "pnpm -r run build",
-    "test": "pnpm -r run test",
-    "dev:backend": "pnpm --filter lotus-backend dev",
-    "dev:admin": "pnpm --filter lotus-admin dev",
-    "build:contracts": "pnpm --filter lotus-contracts run build",
-    "test:contracts": "pnpm --filter lotus-contracts run test"
-  }
-}
+{"name":"lotus-monorepo","packageManager":"pnpm@9.6.0","private":true,"scripts":{"bootstrap":"pnpm -r install","build":"pnpm -r run build","build:contracts":"pnpm --filter lotus-contracts run build","dev:admin":"pnpm --filter lotus-admin dev","dev:backend":"pnpm --filter lotus-backend dev","dev:tools":"pnpm --filter lotus-tools dev","test":"pnpm -r run test","test:contracts":"pnpm --filter lotus-contracts run test"},"workspaces":["apps/*","packages/*"]}
