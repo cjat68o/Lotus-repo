@@ -1,1 +1,0 @@
-{"description":"Lotus Partner Tools — partner QR signer + prompt seeds (simulator only)","main":"src/partner-signer.js","name":"lotus-tools","private":true,"scripts":{"dev":"node bin/sign-partner-code.js --help","sign":"node bin/sign-partner-code.js","test":"node test/tools.test.js"},"version":"1.0.0"}
